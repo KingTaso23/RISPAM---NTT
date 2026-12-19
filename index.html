@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5d5850,#a39d94);--line:light-dark(#cfcac2,#3a3530);--brick:#c8371e;--ok:light-dark(#1f6b45,#6fcf97);--warn:light-dark(#9a6a00,#e5b54a);--proc:light-dark(#2d5a99,#86b0ec);--none:light-dark(#d9d5ce,#2c2824)}
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0c1626);--panel:light-dark(#fff,#13203a);--ink:light-dark(#0b1f44,#e8eef8);--mute:light-dark(#4b5a73,#9fb0c8);--line:light-dark(#c9d3e3,#26385a);--brick:#c8371e;--pu:#0a2d6e;--gold:#f5b800;--ok:light-dark(#1f6b45,#6fcf97);--warn:light-dark(#9a6a00,#e5b54a);--proc:light-dark(#2d5a99,#86b0ec);--none:light-dark(#d9d5ce,#2c2824)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -30,7 +30,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:7
 header p{margin:0;max-width:68ch;color:#eee}
 .kpis{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:20px}
 .kpis div{font-size:14px;color:#ddd}.kpis b{display:block;font-size:32px;line-height:1.1;color:#fff}
-.kpis .hot b{color:#ff7a5c}
+.kpis .hot b{color:var(--gold)}
 h2{font-size:24px;line-height:1.15;margin:34px 0 6px}
 .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
 .isl{margin:0 0 18px}
@@ -48,16 +48,20 @@ input,select,textarea,button{font:inherit;font-size:16px}
 input,select,textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:9px 10px;min-height:44px;border-radius:0}
 #q{flex:1 1 240px}
 button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
-button.pri{background:var(--brick);border-color:var(--brick);color:#fff}
+button.pri{background:var(--pu);border-color:var(--pu);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brick);outline-offset:1px}
 table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-th{font-size:13px;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink)}
+th{font-size:13px;font-weight:500;color:#fff;background:var(--pu);border-bottom:3px solid var(--gold)}
 td small{display:block;color:var(--mute);font-size:13px}
 .pill{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
 .p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-proc{color:var(--proc)}.p-bad{color:var(--brick)}.p-none{color:var(--mute)}
 .acts{display:flex;gap:6px;flex-wrap:wrap}.acts button{min-height:36px;padding:0 10px;font-size:14px}
 .note{font-size:14px;color:var(--mute);padding:10px 0}
+#top{background:var(--pu);color:#fff;border-bottom:4px solid var(--gold);position:relative;z-index:2}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-block:8px}
+#top b{font-size:15px;line-height:1.25;display:block}#top small{font-size:13px;color:#c9d6ee;display:block}
+#mark{flex:none;width:40px;height:40px;background:var(--gold);color:var(--pu);display:grid;place-items:center;font-weight:700;font-size:15px}
 #msg{position:sticky;top:0;z-index:5;background:var(--brick);color:#fff;padding:8px 20px;font-size:14px;display:none}
 dialog{border:1px solid var(--ink);background:var(--panel);color:var(--ink);padding:0;width:min(720px,94vw);max-height:92vh}
 dialog::backdrop{background:#0008}
@@ -74,6 +78,7 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 </head>
 <body>
 <div id="bgl" aria-hidden="true"><img alt=""><img alt=""></div>
+<div id="top"><div class="wrap"><span id="mark" aria-hidden="true">NTT</span><span><b>Mendukung Balai Penataan Bangunan, Prasarana, dan Kawasan Nusa Tenggara Timur</b><small>Database perencanaan sektor air minum</small></span></div></div>
 <div id="msg" role="status"></div>
 <header><div class="wrap">
 <h1>Database RISPAM dan dokumen perencanaan SPAM Nusa Tenggara Timur</h1>
