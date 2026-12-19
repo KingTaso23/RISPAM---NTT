@@ -35,9 +35,10 @@ h2{font-size:24px;line-height:1.15;margin:34px 0 6px}
 .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
 .isl{margin:0 0 18px}
 .isl h3{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .tile{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--none);padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:84px}
 .tile:hover,.tile:focus-visible{outline:2px solid var(--brick);outline-offset:1px}
+.tile{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}.tile img{width:44px;height:48px;object-fit:contain}.tile .nolg{width:44px;height:44px;display:grid;place-items:center;background:var(--line);font-style:normal;font-weight:700;font-size:14px}
 .tile b{display:block;font-size:15px;line-height:1.25}
 .tile span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 .tile[data-s=ok]{border-left-color:var(--ok)}.tile[data-s=warn]{border-left-color:var(--warn)}.tile[data-s=proc]{border-left-color:var(--proc)}.tile[data-s=bad]{border-left-color:var(--brick)}.tile[data-s=doc]{border-left-color:var(--doc)}
@@ -158,6 +159,7 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 <script>
 {
 const BUILTIN=[{"src": "foto/f3.jpg", "caption": "Pulau Padar, Taman Nasional Komodo, Manggarai Barat", "credit": "Foto: Jakub Hałun, CC BY 4.0, Wikimedia Commons"}, {"src": "foto/f1.jpg", "caption": "Bukit Wairinding, Sumba Timur", "credit": "Foto: Supomo Hanasti, CC BY-SA 4.0, Wikimedia Commons"}, {"src": "foto/f6.jpg", "caption": "Pantai Walakiri, Sumba Timur", "credit": "Foto: Supomo Hanasti, CC BY-SA 4.0, Wikimedia Commons"}, {"src": "foto/f2.jpg", "caption": "Danau Kelimutu, Ende", "credit": "Foto: Tom Casadevall, USGS, domain publik"}];
+const LOGO={"Kabupaten Kupang":5301,"Timor Tengah Selatan":5302,"Timor Tengah Utara":5303,"Belu":5304,"Alor":5305,"Flores Timur":5306,"Sikka":5307,"Ende":5308,"Ngada":5309,"Manggarai":5310,"Sumba Timur":5311,"Sumba Barat":5312,"Lembata":5313,"Rote Ndao":5314,"Manggarai Barat":5315,"Nagekeo":5316,"Sumba Tengah":5317,"Sumba Barat Daya":5318,"Manggarai Timur":5319,"Sabu Raijua":5320,"Malaka":5321};
 const ISL=[
  ["Pulau Timor",["Kota Kupang","Kabupaten Kupang","Timor Tengah Selatan","Timor Tengah Utara","Belu","Malaka"]],
  ["Pulau Flores",["Manggarai Barat","Manggarai","Manggarai Timur","Ngada","Nagekeo","Ende","Sikka","Flores Timur"]],
@@ -192,7 +194,8 @@ function drawMap(){
  $("map").innerHTML=ISL.map(([n,ks])=>`<div class="isl"><h3>${esc(n)}</h3><div class="grid">${ks.map(k=>{const x=kabStatus(k),d=x.d;
   const info=d?[d.regulasi||d.jenis,d.periode].filter(Boolean).join(" · "):"";
   const sc=d&&d.skor!=null&&d.skor!==""?` · skor ${esc(d.skor)}`:"";
-  return`<button class="tile" type="button" data-k="${esc(k)}" data-s="${x.s}"><b>${esc(k)}</b><span>${LBL[x.s]}${sc}</span>${info?`<span>${esc(info)}</span>`:""}</button>`}).join("")}</div></div>`).join("");
+  const lg=LOGO[k]?`<img src="logo/${LOGO[k]}.png" alt="" loading="lazy">`:`<i class="nolg">${esc(k.split(" ").map(w=>w[0]).join("").slice(0,2))}</i>`;
+  return`<button class="tile" type="button" data-k="${esc(k)}" data-s="${x.s}">${lg}<div><b>${esc(k)}</b><span>${LBL[x.s]}${sc}</span>${info?`<span>${esc(info)}</span>`:""}</div></button>`}).join("")}</div></div>`).join("");
  const st=KAB.map(k=>kabStatus(k).s);
  $("k1").textContent=docs.length;
  $("k2").textContent=st.filter(s=>s==="ok").length+" / 22";
