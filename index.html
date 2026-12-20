@@ -80,8 +80,15 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 .bar2{height:8px;background:var(--line);margin-top:4px;max-width:180px}.bar2 i{display:block;height:100%;background:var(--pu,#2d5a99)}.flag{color:var(--brick);font-size:13px;display:block}
 #map3d{height:min(70vh,560px);border:2px solid var(--ink);background:#cfe3ef;position:relative}
 #map3d .note{position:absolute;inset:auto 0 0 0;margin:0;padding:10px;background:#fffc}
-.wp{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 6px #0008;cursor:pointer;background:var(--none)}
-.wp[data-s=ok]{background:#1f6b45}.wp[data-s=proc]{background:#2d5a99}.wp[data-s=doc]{background:#0f7c80}.wp[data-s=warn]{background:#c98a00}.wp[data-s=bad]{background:#c8371e}
+.wp{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;padding:0;font:inherit;--c:#8a8f99}
+.wp[data-s=ok]{--c:#1f6b45}.wp[data-s=proc]{--c:#2d5a99}.wp[data-s=doc]{--c:#0f7c80}.wp[data-s=warn]{--c:#c98a00}.wp[data-s=bad]{--c:#c8371e}
+.wp .pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 2px 8px #0009;display:grid;place-items:center}
+.wp .pin img{width:22px;height:24px;object-fit:contain;transform:rotate(45deg);background:#fff;border-radius:50%;padding:1px}
+.wp .lab{margin-top:5px;background:#fff;color:#111;border-left:4px solid var(--c);padding:2px 6px;font-size:11px;line-height:1.25;white-space:nowrap;box-shadow:0 1px 4px #0006;text-align:left}
+.wp .lab b{display:block;font-size:12px}
+.wp:hover .pin,.wp:focus-visible .pin{transform:rotate(-45deg) scale(1.15)}
+.mleg{position:absolute;left:8px;bottom:28px;z-index:2;background:#fffe;padding:6px 8px;font-size:12px;display:grid;gap:2px;box-shadow:0 1px 6px #0004;color:#111}.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.wp .lab{font-size:10px}.wp .lab span{display:none}.mleg{font-size:11px}}
 .maplibregl-popup-content{font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;color:#111;padding:12px 14px;max-width:260px}
 .pp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start}.pp img{width:40px;height:44px;object-fit:contain}.pp b{display:block;font-size:15px}.pp small{display:block;color:#555}.pp a{display:inline-block;margin-top:6px;color:#223468;font-weight:700}
 .mgr{border-top:3px solid var(--gold,var(--brick));padding-top:14px;margin-bottom:16px;color:var(--ink)}.mgr small{display:block;font-size:13px;color:var(--mute)}.mgr b{display:block;font-size:18px;letter-spacing:.01em}.mgr span{font-size:15px}
@@ -107,6 +114,10 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 
 <div class="tenun">
 <main class="wrap">
+<h2 id="peta3d">Peta 3D status RISPAM Nusa Tenggara Timur</h2>
+<p class="sub">Geser untuk memutar, cubit atau gulir untuk memperbesar. Ketuk penanda di ibukota kabupaten/kota untuk melihat hasil RISPAM. Warna penanda sama dengan peta status di atas.</p>
+<div id="map3d" role="region" aria-label="Peta 3D Nusa Tenggara Timur"><p class="note" id="mapmsg">Memuat peta 3D…</p><div class="mleg"><span><i style="background:#1f6b45"></i>Sudah legalisasi</span><span><i style="background:#2d5a99"></i>Proses legalisasi</span><span><i style="background:#0f7c80"></i>Skor &gt;90</span><span><i style="background:#c98a00"></i>Skor 75–90</span><span><i style="background:#c8371e"></i>Skor ≤75 / belum dinilai</span></div></div>
+
 <h2>Status RISPAM per kabupaten/kota</h2>
 <p class="sub">Warna mengikuti data monitoring Jakstrada SPAM dan RISPAM, status Desember 2025 (pembaruan 10 Februari 2026). Kategori skor sesuai SE DJCK 45/2022.</p>
 <div class="legend">
@@ -117,10 +128,6 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 <span><i style="background:var(--brick)"></i>Skor ≤75 atau belum dinilai</span>
 </div>
 <div id="map"></div>
-
-<h2 id="peta3d">Peta 3D status RISPAM Nusa Tenggara Timur</h2>
-<p class="sub">Geser untuk memutar, cubit atau gulir untuk memperbesar. Ketuk penanda di ibukota kabupaten/kota untuk melihat hasil RISPAM. Warna penanda sama dengan peta status di atas.</p>
-<div id="map3d" role="region" aria-label="Peta 3D Nusa Tenggara Timur"><p class="note" id="mapmsg">Memuat peta 3D…</p></div>
 
 <h2 id="rekap">Rekap status RISPAM dan Jakstrada SPAM</h2>
 <p class="sub">Sumber: Monitoring Jakstrada SPAM dan RISPAM Kabupaten/Kota, status Desember 2025, pembaruan 10 Februari 2026.</p>
@@ -268,7 +275,10 @@ function popHTML(k){const x=kabStatus(k),o=x.o,sm=SIM.find(z=>z.wilayah===k);
  if(sm)lines.push(`<small>Akses air minum layak ${esc(sm.akses)}% · SPAM berfungsi ${esc(sm.pct)}%</small>`);
  lines.push(`<a href="#dok" data-goto="${esc(k)}">Lihat dokumen</a>`);
  return`<div class="pp">${lg}<div>${lines.join("")}</div></div>`}
-function paintMarkers(){for(const k in markers)markers[k].getElement().dataset.s=kabStatus(k).s}
+function wpHTML(k){const x=kabStatus(k),o=x.o;const lg=LOGO[k]?`<img src="logo/${LOGO[k]}.png" alt="">`:"";
+ const sk=o&&o.skor!=null?`Skor ${esc(o.skor)}`:"Belum dinilai";const lg2=o&&/sudah/i.test(o.legal)?" · Legal":o&&/proses/i.test(o.legal)?" · Proses":"";
+ return`<span class="pin">${lg}</span><span class="lab"><b>${esc(k.replace("Kabupaten ","Kab. "))}</b><span>${sk}${lg2}</span></span>`}
+function paintMarkers(){for(const k in markers){const el=markers[k].getElement();el.dataset.s=kabStatus(k).s;el.innerHTML=wpHTML(k)}}
 function initMap(){
  if(!window.maplibregl){$("mapmsg").textContent="Peta 3D tidak bisa dimuat di tampilan ini. Buka website publik untuk melihat peta.";return}
  try{
@@ -279,10 +289,10 @@ function initMap(){
    m.setTerrain({source:"dem",exaggeration:2.2});
    m.addLayer({id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":0.5}});}catch(e){console.warn(e)}
  });
- for(const k of KAB){const el=document.createElement("button");el.type="button";el.className="wp";el.setAttribute("aria-label",k);el.dataset.s=kabStatus(k).s;
+ for(const k of KAB){const el=document.createElement("button");el.type="button";el.className="wp";el.setAttribute("aria-label",k);el.dataset.s=kabStatus(k).s;el.innerHTML=wpHTML(k);
   const pop=new maplibregl.Popup({offset:14,closeButton:true}).setHTML(popHTML(k));
   pop.on("open",()=>pop.setHTML(popHTML(k)));
-  markers[k]=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(PTS[k]).setPopup(pop).addTo(m)}
+  markers[k]=new maplibregl.Marker({element:el,anchor:"top",offset:[0,-34]}).setLngLat(PTS[k]).setPopup(pop).addTo(m)}
  }catch(e){$("mapmsg").textContent="Peta 3D gagal dimuat: "+e.message}}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if(!a)return;$("fw").value=a.dataset.goto;$("fj").value="";$("q").value="";drawRows()});
 const draw=()=>{drawMap();drawRows();paintMarkers()};
