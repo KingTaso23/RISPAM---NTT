@@ -110,7 +110,11 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 #pdlg ul.pd{list-style:none;padding:0;margin:0}#pdlg ul.pd li{border-bottom:1px solid var(--line);padding:8px 0}#pdlg ul.pd small{display:block;color:var(--mute)}#pdlg ul.pd a{margin-right:12px}
 #pdlg .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}#pdlg .sl a{display:block;border:1px solid var(--line)}#pdlg .sl img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
 #pdlg .src{font-size:13px;color:var(--mute);margin-top:12px}
-@media(max-width:600px){#pdlg .dk{grid-template-columns:repeat(2,minmax(0,1fr))}#pdlg .ph{grid-template-columns:44px minmax(0,1fr)}#pdlg .ph img{width:44px;height:48px}#pdlg .ph button{grid-column:1/-1}}
+@media(max-width:600px){#pdlg .dk{grid-template-columns:repeat(2,minmax(0,1fr))}#pdlg .ph{grid-template-columns:44px minmax(0,1fr)}#pdlg .ph img{width:44px;height:48px}#pdlg .ph{grid-template-columns:44px minmax(0,1fr) auto}}
+#pdlg .ph #pclose{background:#2a0b0b;border:2px solid #ff3b3b;color:#ff3b3b;width:40px;height:40px;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:8px;box-shadow:0 0 8px #ff2a2a,0 0 18px #ff2a2a99,inset 0 0 6px #ff2a2a88;animation:sbglow 1.6s ease-in-out infinite}
+#pdlg .ph #pclose svg{width:22px;height:22px;filter:drop-shadow(0 0 3px #ff4040) drop-shadow(0 0 6px #ff0000)}
+#pdlg .ph #pclose:hover,#pdlg .ph #pclose:focus-visible{background:#4a0d0d;outline:none;box-shadow:0 0 12px #ff3b3b,0 0 26px #ff3b3bcc,inset 0 0 8px #ff3b3b}
+@media (prefers-reduced-motion:reduce){#pdlg .ph #pclose{animation:none}}
 .mgr{border-top:3px solid var(--gold,var(--brick));padding-top:14px;margin-bottom:16px;color:var(--ink)}.mgr small{display:block;font-size:13px;color:var(--mute)}.mgr b{display:block;font-size:18px;letter-spacing:.01em}.mgr span{font-size:15px}
 @media(max-width:600px){dialog form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -327,7 +331,7 @@ function docLinks(d){const a=[];if(/^https:\/\//.test(d.link||""))a.push(`<a hre
 function openProf(k){const p=PROF[k]||null,x=kabStatus(k),o=x.o;
  const nm=k==="Kota Kupang"||k==="Kabupaten Kupang"?k:"Kabupaten "+k;
  const lg=LOGO[k]?`<img src="logo/${LOGO[k]}.png" alt="Logo ${esc(nm)}">`:"<span></span>";
- const h=[`<div class="ph">${lg}<div><h3 id="pt">${esc(nm.toUpperCase())}</h3>${p?`<small>${esc(p.lembaga)}</small>${p.pimpinan?`<small>${esc(p.pimpinan)}</small>`:""}`:""}</div><button type="button" id="pclose">Tutup</button></div>`];
+ const h=[`<div class="ph">${lg}<div><h3 id="pt">${esc(nm.toUpperCase())}</h3>${p?`<small>${esc(p.lembaga)}</small>${p.pimpinan?`<small>${esc(p.pimpinan)}</small>`:""}`:""}</div><button type="button" id="pclose" aria-label="Tutup profil" title="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></div>`];
  h.push(`<h4>Status RISPAM</h4><div class="rs" data-s="${x.s}"><b>${esc(LBL[x.s])}</b>${o?`<span>Skor penilaian: ${o.skor!=null?esc(o.skor):"belum dinilai"} · Periode ${esc(o.periode||"–")}</span>${o.perda?`<span>${esc(o.perda)}</span>`:""}${o.tindak?`<span>Tindak lanjut: ${esc(o.tindak)}</span>`:""}`:""}</div>`);
  if(p){const K=[[p.kap[0],"Kapasitas terpasang"],[p.kap[1],"Kapasitas produksi"],[p.kap[2],"Kapasitas distribusi"],[p.kap[3],"Idle capacity"],[p.vol,"Volume air terjual"],[p.nrw,"Kehilangan air (NRW)"],[p.jiwa,"Terlayani akses air minum"],[p.jam,"Durasi pelayanan"],[p.tarif,"Tarif rata-rata per m³"],[p.kinerja||"–","Kategori kinerja (nilai)"],[p.cak,"Cakupan pelayanan"],[p.sr,"Terlayani "+p.sr_by],[p.pams,"Terlayani PAMSIMAS"]];
   h.push(`<h4>Kinerja pelayanan SPAM</h4><div class="kg">${K.map(([v,l])=>`<div><b>${esc(v||"–")}</b><span>${esc(l)}</span></div>`).join("")}</div>`);
