@@ -6,6 +6,7 @@
 <title>Database RISPAM NTT</title>
 <meta name="claude:search" content="Database dokumen perencanaan air minum dengan latar foto pemandangan alam yang berganti otomatis, (RISPAM, reviu RISPAM, Jakstrada SPAM, studi kelayakan, DED, hasil penilaian) untuk 22 kabupaten/kota di Provinsi Nusa Tenggara Timur. Peta status per kabupaten/kota, tabel dokumen yang bisa dicari dan disaring, serta formulir untuk menambah, mengubah dan mengunggah PDF. Mirip katalog arsip dokumen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1626);--panel:light-dark(#fff,#13203a);--ink:light-dark(#0b1f44,#e8eef8);--mute:light-dark(#4b5a73,#9fb0c8);--line:light-dark(#c9d3e3,#26385a);--brick:#c8371e;--pu:#223468;--gold:#FCB717;--ok:light-dark(#1f6b45,#6fcf97);--warn:light-dark(#9a6a00,#e5b54a);--proc:light-dark(#2d5a99,#86b0ec);--doc:light-dark(#0f7c80,#5fd0d4);--none:light-dark(#d9d5ce,#2c2824)}
@@ -77,6 +78,12 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.tenun{padding:0 8px}}
 footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 .bar2{height:8px;background:var(--line);margin-top:4px;max-width:180px}.bar2 i{display:block;height:100%;background:var(--pu,#2d5a99)}.flag{color:var(--brick);font-size:13px;display:block}
+#map3d{height:min(70vh,560px);border:2px solid var(--ink);background:#cfe3ef;position:relative}
+#map3d .note{position:absolute;inset:auto 0 0 0;margin:0;padding:10px;background:#fffc}
+.wp{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 6px #0008;cursor:pointer;background:var(--none)}
+.wp[data-s=ok]{background:#1f6b45}.wp[data-s=proc]{background:#2d5a99}.wp[data-s=doc]{background:#0f7c80}.wp[data-s=warn]{background:#c98a00}.wp[data-s=bad]{background:#c8371e}
+.maplibregl-popup-content{font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;color:#111;padding:12px 14px;max-width:260px}
+.pp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start}.pp img{width:40px;height:44px;object-fit:contain}.pp b{display:block;font-size:15px}.pp small{display:block;color:#555}.pp a{display:inline-block;margin-top:6px;color:#223468;font-weight:700}
 .mgr{border-top:3px solid var(--gold,var(--brick));padding-top:14px;margin-bottom:16px;color:var(--ink)}.mgr small{display:block;font-size:13px;color:var(--mute)}.mgr b{display:block;font-size:18px;letter-spacing:.01em}.mgr span{font-size:15px}
 @media(max-width:600px){dialog form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -110,6 +117,10 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 <span><i style="background:var(--brick)"></i>Skor ≤75 atau belum dinilai</span>
 </div>
 <div id="map"></div>
+
+<h2 id="peta3d">Peta 3D status RISPAM Nusa Tenggara Timur</h2>
+<p class="sub">Geser untuk memutar, cubit atau gulir untuk memperbesar. Ketuk penanda di ibukota kabupaten/kota untuk melihat hasil RISPAM. Warna penanda sama dengan peta status di atas.</p>
+<div id="map3d" role="region" aria-label="Peta 3D Nusa Tenggara Timur"><p class="note" id="mapmsg">Memuat peta 3D…</p></div>
 
 <h2 id="rekap">Rekap status RISPAM dan Jakstrada SPAM</h2>
 <p class="sub">Sumber: Monitoring Jakstrada SPAM dan RISPAM Kabupaten/Kota, status Desember 2025, pembaruan 10 Februari 2026.</p>
@@ -248,7 +259,33 @@ function drawRekap(){
  const order=k=>KAB.indexOf(k);
  $("rkrows").innerHTML=[...stats].sort((a,b)=>order(a.wilayah)-order(b.wilayah)).map(o=>{const c=offStatus(o);
   return`<tr><td><b>${esc(o.wilayah)}</b></td><td>${esc(o.periode||"–")}<small>Terbit ${esc(o.terbit||"–")} · reviu ${esc(o.review||"–")}</small></td><td><span class="pill p-${c}">${o.skor!=null?esc(o.skor):"Belum"}</span></td><td>${esc(o.legal||"–")}${o.perda?`<small>${esc(o.perda)}</small>`:""}</td><td>${esc(o.status||"–")}${o.tindak?`<small>${esc(o.tindak)}</small>`:""}</td><td>${esc(o.jak_ada||"–")}${o.jak_perda?`<small>${esc(o.jak_perda)}${o.jak_periode?" · "+esc(o.jak_periode):""}</small>`:""}${o.jak_tindak?`<small>${esc(o.jak_tindak)}</small>`:""}</td></tr>`}).join("");}
-const draw=()=>{drawMap();drawRows()};
+const PTS={"Kota Kupang":[123.607,-10.177],"Kabupaten Kupang":[123.886,-9.99],"Timor Tengah Selatan":[124.284,-9.861],"Timor Tengah Utara":[124.48,-9.447],"Belu":[124.893,-9.106],"Malaka":[124.9,-9.583],"Alor":[124.517,-8.22],"Lembata":[123.431,-8.364],"Flores Timur":[122.984,-8.348],"Sikka":[122.211,-8.62],"Ende":[121.662,-8.843],"Ngada":[120.976,-8.786],"Nagekeo":[121.329,-8.534],"Manggarai":[120.463,-8.612],"Manggarai Timur":[120.736,-8.827],"Manggarai Barat":[119.888,-8.496],"Sumba Timur":[120.264,-9.657],"Sumba Tengah":[119.626,-9.606],"Sumba Barat":[119.413,-9.635],"Sumba Barat Daya":[119.24,-9.43],"Rote Ndao":[123.06,-10.73],"Sabu Raijua":[121.838,-10.493]};
+let mapObj=null;const markers={};
+function popHTML(k){const x=kabStatus(k),o=x.o,sm=SIM.find(z=>z.wilayah===k);
+ const lg=LOGO[k]?`<img src="logo/${LOGO[k]}.png" alt="">`:"<span></span>";
+ const lines=[`<b>${esc(k)}</b>`,`<small><strong>${esc(LBL[x.s])}</strong></small>`];
+ if(o){lines.push(`<small>Skor RISPAM: ${o.skor!=null?esc(o.skor):"belum dinilai"}</small>`);lines.push(`<small>Periode ${esc(o.periode||"–")}${o.perda?" · "+esc(o.perda):""}</small>`);if(o.tindak)lines.push(`<small>${esc(o.tindak)}</small>`)}
+ if(sm)lines.push(`<small>Akses air minum layak ${esc(sm.akses)}% · SPAM berfungsi ${esc(sm.pct)}%</small>`);
+ lines.push(`<a href="#dok" data-goto="${esc(k)}">Lihat dokumen</a>`);
+ return`<div class="pp">${lg}<div>${lines.join("")}</div></div>`}
+function paintMarkers(){for(const k in markers)markers[k].getElement().dataset.s=kabStatus(k).s}
+function initMap(){
+ if(!window.maplibregl){$("mapmsg").textContent="Peta 3D tidak bisa dimuat di tampilan ini. Buka website publik untuk melihat peta.";return}
+ try{
+ const m=new maplibregl.Map({container:"map3d",style:"https://tiles.openfreemap.org/styles/liberty",center:[122.0,-9.25],zoom:6.3,pitch:55,bearing:-8,maxPitch:75,attributionControl:{compact:true}});
+ mapObj=m;m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
+ m.on("load",()=>{$("mapmsg")?.remove();
+  try{m.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:12,attribution:"Elevasi: Mapzen/AWS Terrain Tiles"});
+   m.setTerrain({source:"dem",exaggeration:2.2});
+   m.addLayer({id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":0.5}});}catch(e){console.warn(e)}
+ });
+ for(const k of KAB){const el=document.createElement("button");el.type="button";el.className="wp";el.setAttribute("aria-label",k);el.dataset.s=kabStatus(k).s;
+  const pop=new maplibregl.Popup({offset:14,closeButton:true}).setHTML(popHTML(k));
+  pop.on("open",()=>pop.setHTML(popHTML(k)));
+  markers[k]=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(PTS[k]).setPopup(pop).addTo(m)}
+ }catch(e){$("mapmsg").textContent="Peta 3D gagal dimuat: "+e.message}}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if(!a)return;$("fw").value=a.dataset.goto;$("fj").value="";$("q").value="";drawRows()});
+const draw=()=>{drawMap();drawRows();paintMarkers()};
 draw();
 for(const id of["q","fw","fj"])$(id).addEventListener("input",drawRows);
 $("map").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;$("fw").value=t.dataset.k;$("fj").value="";$("q").value="";drawRows();$("dok").scrollIntoView({behavior:"smooth"})});
@@ -312,6 +349,7 @@ $("bgf").addEventListener("submit",async e=>{e.preventDefault();const f=$("b_fil
   $("b_file").value="";$("b_cap").value="";$("b_cr").value="";say("Foto ditambahkan.")}
  catch(err){say("Gagal mengunggah: "+(err?.message||err))}finally{$("bgadd").disabled=false}});
 startBg();
+{const sc=document.createElement('script');sc.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';sc.onload=initMap;sc.onerror=()=>{$('mapmsg').textContent='Peta 3D tidak bisa dimuat. Periksa koneksi internet.'};document.head.appendChild(sc)}
 (async()=>{
  db=await window.claude?.use?.("db");
  if(!db){$("add").hidden=true;readOnly=true;drawRows();$("state").textContent+=" · salinan data per 19 Desember 2026";return}
