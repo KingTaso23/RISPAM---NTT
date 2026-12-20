@@ -95,6 +95,7 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.wp .lab{font-size:10px}.wp .lab span{display:none}.mleg{font-size:11px}}
 .maplibregl-popup-content{font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;color:#111;padding:12px 14px;max-width:260px}
 .pp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start}.pp img{width:40px;height:44px;object-fit:contain}.pp b{display:block;font-size:15px}.pp small{display:block;color:#555}.pp a{display:inline-block;margin-top:6px;color:#223468;font-weight:700}
+#nav{background:#fff;border-bottom:1px solid #d6dbe5;position:sticky;top:0;z-index:20}#nav .wrap{display:flex;gap:4px;flex-wrap:wrap}#nav a{padding:12px 14px;min-height:44px;text-decoration:none;color:#223468;font-weight:500;border-bottom:3px solid transparent}#nav a[aria-current]{border-bottom-color:#FCB717;font-weight:700}#nav .adm{margin-left:auto;color:#5b6477;font-size:14px}
 .mgr{border-top:3px solid var(--gold,var(--brick));padding-top:14px;margin-bottom:16px;color:var(--ink)}.mgr small{display:block;font-size:13px;color:var(--mute)}.mgr b{display:block;font-size:18px;letter-spacing:.01em}.mgr span{font-size:15px}
 @media(max-width:600px){dialog form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -104,6 +105,7 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 <body>
 <div id="bgl" aria-hidden="true"><img alt=""><img alt=""></div>
 <div id="top"><div class="wrap"><img id="mark" src="logo-pu.svg" alt="Logo Kementerian Pekerjaan Umum"><span><small>Kementerian Pekerjaan Umum · Direktorat Jenderal Cipta Karya</small><b>Balai Penataan Bangunan, Prasarana, dan Kawasan Nusa Tenggara Timur</b></span></div></div>
+<nav id="nav"><div class="wrap"><a href="./" aria-current="page">Dashboard</a><a href="profil.html">Profil Pengelola Data</a><a href="https://claude.ai/artifact/GyzWiBbuBKLc88NDm6bFf5" target="_blank" rel="noopener" class="adm">Kelola data (admin)</a></div></nav>
 <div id="msg" role="status"></div>
 <header><div class="wrap">
 <h1>DATABASE RISPAM DAN DOKUMEN PERENCANAAN SPAM NUSA TENGGARA TIMUR</h1>
@@ -157,7 +159,7 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mute)}
 </div>
 <div class="note" id="state">Memuat data…</div>
 
-<footer><div class="mgr"><small>Pengelola data</small><b>ARET EVE NESIMNASI, S.T</b><span>Tenaga Pendukung Perencanaan Air Minum</span></div>Acuan penilaian: SE Dirjen Cipta Karya No. 45/SE/DC/2022, Lampiran II Juknis Perencanaan SPAM (>90 disetujui, >75–90 diperbaiki paralel, >25–75 diperbaiki, &lt;25 disusun ulang). Data diisi bertahap; entri tanpa sumber resmi ditandai pada kolom catatan.</footer>
+<footer><div class="mgr"><small>Pengelola data</small><b>ARET EVE NESIMNASI, S.T</b><span>Tenaga Pendukung Perencanaan Air Minum · <a href="profil.html">Lihat profil</a></span></div>Acuan penilaian: SE Dirjen Cipta Karya No. 45/SE/DC/2022, Lampiran II Juknis Perencanaan SPAM (>90 disetujui, >75–90 diperbaiki paralel, >25–75 diperbaiki, &lt;25 disusun ulang). Data diisi bertahap; entri tanpa sumber resmi ditandai pada kolom catatan.</footer>
 </main>
 </div>
 
