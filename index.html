@@ -64,7 +64,7 @@ td small{display:block;color:var(--mute);font-size:13px}
 #top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-block:8px}
 #top b{font-size:clamp(15px,2.4vw,19px);line-height:1.25;display:block}#top small{font-size:13px;color:#c9d6ee;display:block}
 #mark{flex:none;width:48px;height:48px;display:block}
-#pu608{flex:none;margin-left:auto;height:48px;width:auto;display:block;border-radius:6px;box-shadow:0 1px 4px #0004}@media(max-width:600px){#pu608{height:30px}}
+#pu608{flex:none;margin-left:auto;height:48px;width:auto;display:block;background:#fff;padding:3px 6px;border-radius:6px;box-shadow:0 1px 4px #0004;box-sizing:content-box}@media(max-width:600px){#pu608{height:30px}}
 #msg{position:sticky;top:0;z-index:5;background:var(--brick);color:#fff;padding:8px 20px;font-size:14px;display:none}
 dialog{border:1px solid var(--ink);background:var(--panel);color:var(--ink);padding:0;width:min(720px,94vw);max-height:92vh}
 dialog::backdrop{background:#0008}
@@ -465,6 +465,24 @@ nv.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.pre
  const j=a.dataset.jenis;if(j!=null){const fj=document.getElementById("fj");if(fj){for(const k of["fw","q"]){const x=document.getElementById(k);if(x)x.value=""}fj.value=j;fj.dispatchEvent(new Event("input",{bubbles:true}));fj.dispatchEvent(new Event("change",{bubbles:true}))}}
  const t=document.getElementById(a.dataset.go||"dok");close(false);if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});history.replaceState(null,"","#"+t.id)}});
 })();
+</script>
+<style id="scss">
+#scr{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:8px}
+#scr button{width:44px;height:44px;border-radius:50%;border:2px solid #FCB717;background:#223468;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px #0004;transition:opacity .2s}
+#scr button:hover,#scr button:focus-visible{background:#2f4789}
+#scr button[disabled]{opacity:.35;cursor:default}
+#scr svg{width:20px;height:20px}
+@media(max-width:600px){#scr{right:8px;top:auto;bottom:16px;transform:none}#scr button{width:40px;height:40px}}
+</style>
+<div id="scr" aria-label="Gulir halaman">
+<button type="button" id="scrU" aria-label="Gulir ke atas" title="Gulir ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" id="scrD" aria-label="Gulir ke bawah" title="Gulir ke bawah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<script>
+(()=>{const u=document.getElementById("scrU"),d=document.getElementById("scrD"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+const st=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;u.disabled=y<4;d.disabled=y>m-4};
+u.onclick=()=>scrollBy({top:-innerHeight*.8,behavior:rm});d.onclick=()=>scrollBy({top:innerHeight*.8,behavior:rm});
+addEventListener("scroll",st,{passive:true});addEventListener("resize",st);addEventListener("load",st);st()})();
 </script>
 </body>
 </html>
