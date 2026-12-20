@@ -417,5 +417,53 @@ startBg();
 }
 </script>
 <script data-goatcounter="https://rispamntt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style id="sbcss">
+.sbbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 4px;margin-right:6px;background:none;border:0;border-right:1px solid #d6dbe5;color:#223468;font:inherit;font-weight:700;cursor:pointer}
+.sbbtn:hover,.sbbtn:focus-visible{background:#f3f5fa}
+.sbbtn svg{width:22px;height:22px}
+.sbbtn.fx{position:fixed;left:10px;top:10px;z-index:40;background:#fff;border:1px solid #d6dbe5;border-radius:8px;padding:0 12px;box-shadow:0 2px 8px #0002}
+#sbback{position:fixed;inset:0;background:#0b1f4466;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#sb{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;color:#0b1f44;z-index:61;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:4px 0 24px #0003;border-right:4px solid #FCB717}
+body.sbopen #sb{transform:none}body.sbopen #sbback{opacity:1;pointer-events:auto}
+#sb .sbh{background:#223468;color:#fff;padding:16px 16px 14px;display:flex;align-items:flex-start;gap:10px;border-bottom:4px solid #FCB717}
+#sb .sbh b{flex:1;font-size:17px;line-height:1.3}#sb .sbh small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+#sb .sbx{background:none;border:1px solid #ffffff66;color:#fff;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;border-radius:6px}
+#sb nav{overflow:auto;padding:8px 0 20px}
+#sb .sbg{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5b6477;padding:14px 18px 6px}
+#sb a{display:flex;align-items:center;gap:12px;padding:10px 18px;min-height:44px;color:#0b1f44;text-decoration:none;font-size:15px;border-left:4px solid transparent}
+#sb a:hover,#sb a:focus-visible{background:#f3f5fa;border-left-color:#FCB717;outline:none}
+#sb a i{flex:none;width:28px;height:28px;border-radius:6px;background:#223468;color:#FCB717;display:grid;place-items:center;font-style:normal;font-size:15px}
+#sb a.sub{padding-left:58px;font-size:14px;min-height:38px;color:#2c3a55}
+#sb a.sub::before{content:"";width:6px;height:6px;border-radius:50%;background:#FCB717;margin-left:-16px;margin-right:4px}
+#sb .sbn{margin-left:auto;font-size:12px;color:#5b6477}
+main h2[id]{scroll-margin-top:60px}
+@media (prefers-reduced-motion:reduce){#sb,#sbback{transition:none}}
+</style>
+<script>
+(()=>{
+const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
+const b=document.createElement("button");b.type="button";b.className="sbbtn";b.setAttribute("aria-controls","sb");b.setAttribute("aria-expanded","false");b.innerHTML=ic+"<span>Menu data</span>";
+const navw=document.querySelector("#nav .wrap");if(navw)navw.prepend(b);else{b.classList.add("fx");document.body.append(b)}
+const st=[...document.querySelectorAll("main h2")].find(h=>/^Status RISPAM per/.test(h.textContent));if(st&&!st.id)st.id="status";
+const bk=document.createElement("div");bk.id="sbback";
+const sb=document.createElement("aside");sb.id="sb";sb.setAttribute("aria-label","Menu jenis data");sb.setAttribute("aria-hidden","true");sb.inert=true;
+const items=[["peta3d","🗺","Peta 3D NTT"],["status","▦","Status RISPAM per kab/kota"],["rekap","☰","Rekap RISPAM dan Jakstrada SPAM"],["simspam","💧","Kinerja layanan SPAM (SIMSPAM)"],["dok","📄","Daftar dokumen"],["profil","👤","Profil pengelola"]].filter(x=>document.getElementById(x[0]));
+sb.innerHTML='<div class="sbh"><b>Jenis data<small>Pilih untuk langsung menuju bagian itu</small></b><button type="button" class="sbx" aria-label="Tutup menu">×</button></div><nav></nav>';
+const nv=sb.querySelector("nav");
+const build=()=>{let h='<div class="sbg">Bagian website</div>';
+for(const[id,g,t]of items){h+=`<a href="#${id}" data-go="${id}"><i>${g}</i>${t}</a>`;
+ if(id==="dok"){const fj=document.getElementById("fj");if(fj){const ops=[...fj.options].filter(o=>o.value);if(ops.length){h+='<div class="sbg">Dokumen menurut jenis</div>';for(const o of ops)h+=`<a class="sub" href="#dok" data-jenis="${o.value.replace(/"/g,"&quot;")}">${o.textContent}</a>`}}}}
+nv.innerHTML=h};
+document.body.append(bk,sb);
+const open=()=>{build();document.body.classList.add("sbopen");sb.inert=false;sb.setAttribute("aria-hidden","false");b.setAttribute("aria-expanded","true");(nv.querySelector("a")||sb.querySelector(".sbx")).focus()};
+const close=(f)=>{document.body.classList.remove("sbopen");sb.inert=true;sb.setAttribute("aria-hidden","true");b.setAttribute("aria-expanded","false");if(f)b.focus()};
+b.onclick=()=>document.body.classList.contains("sbopen")?close(true):open();
+bk.onclick=()=>close(true);sb.querySelector(".sbx").onclick=()=>close(true);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sbopen"))close(true)});
+nv.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();
+ const j=a.dataset.jenis;if(j!=null){const fj=document.getElementById("fj");if(fj){for(const k of["fw","q"]){const x=document.getElementById(k);if(x)x.value=""}fj.value=j;fj.dispatchEvent(new Event("input",{bubbles:true}));fj.dispatchEvent(new Event("change",{bubbles:true}))}}
+ const t=document.getElementById(a.dataset.go||"dok");close(false);if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});history.replaceState(null,"","#"+t.id)}});
+})();
+</script>
 </body>
 </html>
